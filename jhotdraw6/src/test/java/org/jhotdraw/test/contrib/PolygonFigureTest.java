@@ -10,6 +10,7 @@
  */
 package org.jhotdraw.test.contrib;
 
+import org.jhotdraw.contrib.IPolygonFigure;
 import org.jhotdraw.contrib.PolygonFigure;
 import junit.framework.TestCase;
 // JUnitDoclet begin import
@@ -37,7 +38,7 @@ extends TestCase
 {
 	// JUnitDoclet begin class
 	// instance variables, helper methods, ... put them in this marker
-	private PolygonFigure polygonfigure;
+	private IPolygonFigure polygonfigure;
 	// JUnitDoclet end class
 
 	/**
@@ -54,7 +55,7 @@ extends TestCase
 	/**
 	 * Factory method for instances of the class to be tested.
 	 */
-	public PolygonFigure createInstance() throws Exception {
+	public IPolygonFigure createInstance() throws Exception {
 		// JUnitDoclet begin method testcase.createInstance
 		return new PolygonFigure();
 		// JUnitDoclet end method testcase.createInstance

@@ -37,7 +37,7 @@ public class ChopPolygonConnector extends ChopBoxConnector {
 	}
 
 	protected Point chop(Figure target, Point from) {
-		return ((PolygonFigure)target).chop(from);
+		return ((IPolygonFigure)target).chop(from);
 	}
 }
 

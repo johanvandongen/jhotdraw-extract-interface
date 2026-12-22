@@ -25,7 +25,7 @@ import java.awt.event.MouseEvent;
  */
 public class PolygonTool extends AbstractTool {
 
-	private PolygonFigure  fPolygon;
+	private IPolygonFigure fPolygon;
 	private int            fLastX, fLastY;
 
 	/**

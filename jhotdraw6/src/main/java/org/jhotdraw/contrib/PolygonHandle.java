@@ -35,7 +35,7 @@ public class PolygonHandle extends AbstractHandle {
 	* @param l the locator
 	* @param index the index of the node associated with this handle.
 	*/
-	public PolygonHandle(PolygonFigure owner, Locator l, int index) {
+	public PolygonHandle(IPolygonFigure owner, Locator l, int index) {
 		super(owner);
 		fLocator = l;
 		fIndex = index;
@@ -63,8 +63,8 @@ public class PolygonHandle extends AbstractHandle {
 		return fLocator.locate(owner());
 	}
 	
-	private PolygonFigure myOwner() {
-		return (PolygonFigure)owner();
+	private IPolygonFigure myOwner() {
+		return (IPolygonFigure)owner();
 	}
 
 	/**
@@ -86,7 +86,7 @@ public class PolygonHandle extends AbstractHandle {
 				return false;
 			}
 
-			PolygonFigure figure = (PolygonFigure)fe.nextFigure();
+			IPolygonFigure figure = (IPolygonFigure)fe.nextFigure();
 			Point backupPoint = figure.pointAt(getPointIndex());
 			figure.setPointAt(getOldPoint(), getPointIndex());
 			figure.smoothPoints();

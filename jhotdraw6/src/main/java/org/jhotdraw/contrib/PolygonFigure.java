@@ -27,7 +27,7 @@ import java.io.IOException;
  * @author Doug Lea  (dl at gee, Fri Feb 28 07:47:05 1997)
  * @version <$CURRENT_VERSION$>
  */
-public  class PolygonFigure extends AttributeFigure {
+public  class PolygonFigure extends AttributeFigure implements IPolygonFigure {
 
 	/**
 	 * Distance threshold for smoothing away or locating points
@@ -93,7 +93,7 @@ public  class PolygonFigure extends AttributeFigure {
 		return new Polygon(fPoly.xpoints, fPoly.ypoints, fPoly.npoints);
 	}
 
-	protected void setInternalPolygon(Polygon newPolygon) {
+	public void setInternalPolygon(Polygon newPolygon) {
 		fPoly = newPolygon;
 	}
 
@@ -367,10 +367,10 @@ public  class PolygonFigure extends AttributeFigure {
 	public static Locator locator(final int pointIndex) {
 		return new AbstractLocator() {
 			public Point locate(Figure owner) {
-				PolygonFigure plf = (PolygonFigure)owner;
+				IPolygonFigure plf = (IPolygonFigure)owner;
 				// guard against changing PolygonFigures -> temporary hack
 				if (pointIndex < plf.pointCount()) {
-					return ((PolygonFigure)owner).pointAt(pointIndex);
+					return ((IPolygonFigure)owner).pointAt(pointIndex);
 				}
 				return new Point(-1, -1);
 			}

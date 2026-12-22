@@ -11,6 +11,7 @@
 package org.jhotdraw.test.contrib;
 
 // JUnitDoclet begin import
+import org.jhotdraw.contrib.IPolygonFigure;
 import org.jhotdraw.contrib.PolygonFigure;
 import org.jhotdraw.contrib.PolygonHandle;
 import org.jhotdraw.test.JHDTestCase;
@@ -57,7 +58,7 @@ extends JHDTestCase
 	 */
 	public PolygonHandle createInstance() throws Exception {
 		// JUnitDoclet begin method testcase.createInstance
-		PolygonFigure figure = new PolygonFigure(20, 20);
+		IPolygonFigure figure = new PolygonFigure(20, 20);
 		figure.addPoint(30, 30);
 		figure.addPoint(40, 40);
 		return new PolygonHandle(figure, PolygonFigure.locator(2), 2);

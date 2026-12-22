@@ -29,7 +29,7 @@ class PolygonScaleHandle extends AbstractHandle {
 	
 	private Point fCurrent;
 	
-	public PolygonScaleHandle(PolygonFigure owner) {
+	public PolygonScaleHandle(IPolygonFigure owner) {
 		super(owner);
 	}
 	
@@ -43,7 +43,7 @@ class PolygonScaleHandle extends AbstractHandle {
 		PolygonScaleHandle.UndoActivity activity = (PolygonScaleHandle.UndoActivity)createUndoActivity(view);
 		setUndoActivity(activity);
 		activity.setAffectedFigures(new SingleFigureEnumerator(owner()));
-		activity.setPolygon(((PolygonFigure)(owner())).getPolygon());
+		activity.setPolygon(((IPolygonFigure)(owner())).getPolygon());
 	}
 
 	/**
@@ -56,7 +56,7 @@ class PolygonScaleHandle extends AbstractHandle {
 	public void invokeStep (int x, int y, int anchorX, int anchorY, DrawingView view) {
 		fCurrent = new Point(x, y);
 		Polygon polygon = ((PolygonScaleHandle.UndoActivity)getUndoActivity()).getPolygon();
-		((PolygonFigure)(owner())).scaleRotate(new Point(anchorX, anchorY), polygon, fCurrent);
+		((IPolygonFigure)(owner())).scaleRotate(new Point(anchorX, anchorY), polygon, fCurrent);
 	}
 
 	/**
@@ -67,7 +67,7 @@ class PolygonScaleHandle extends AbstractHandle {
 	 * @param anchorY the y position where the interaction started
 	 */
 	public void invokeEnd(int x, int y, int anchorX, int anchorY, DrawingView view) {
-		((PolygonFigure)(owner())).smoothPoints();
+		((IPolygonFigure)(owner())).smoothPoints();
 		if ((fCurrent.x == anchorX) && (fCurrent.y == anchorY)) {
 			// there is nothing to undo
 			setUndoActivity(null);
@@ -91,8 +91,8 @@ class PolygonScaleHandle extends AbstractHandle {
 	
 		// Try for one HANDLESIZE step away from outermost toward center
 	
-		Point outer = ((PolygonFigure)(owner())).outermostPoint();
-		Point ctr = ((PolygonFigure)(owner())).center();
+		Point outer = ((IPolygonFigure)(owner())).outermostPoint();
+		Point ctr = ((IPolygonFigure)(owner())).center();
 		double len = Geom.length(outer.x, outer.y, ctr.x, ctr.y);
 		if (len == 0) { // best we can do?
 			return new Point(outer.x - HANDLESIZE/2, outer.y + HANDLESIZE/2);
@@ -118,7 +118,7 @@ class PolygonScaleHandle extends AbstractHandle {
 		g.drawOval(r.x, r.y, r.width, r.height);
 	
 		/* for debugging ...
-		Point ctr = ((PolygonFigure)(owner())).center();
+		Point ctr = ((IPolygonFigure)(owner())).center();
 		g.setColor(Color.blue);
 		g.fillOval(ctr.x, ctr.y, r.width, r.height);
 		
@@ -166,7 +166,7 @@ class PolygonScaleHandle extends AbstractHandle {
 			if (!fe.hasNextFigure()) {
 				return false;
 			}
-			PolygonFigure figure = (PolygonFigure)fe.nextFigure();
+			IPolygonFigure figure = (IPolygonFigure)fe.nextFigure();
 			Polygon backupPolygon = figure.getPolygon();
 			figure.willChange();
 			figure.setInternalPolygon(getPolygon());
